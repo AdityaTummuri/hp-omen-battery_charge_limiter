@@ -1,0 +1,24 @@
+[Unit]
+Description=HP OMEN/Victus Battery Charge Limiter (WMI 0x2B / Native)
+After=local-fs.target systemd-udevd.service
+Wants=systemd-udevd.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/hp-battery-limiter run
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=3
+
+# Minimal sandboxing while allowing /sys writes and state marker persistence
+NoNewPrivileges=true
+LockPersonality=true
+ProtectSystem=strict
+PrivateTmp=true
+ProtectHome=true
+ProtectKernelTunables=no
+StateDirectory=hp-battery-limiter
+ReadWritePaths=/sys /etc/hp-battery-limiter /var/lib/hp-battery-limiter
+
+[Install]
+WantedBy=multi-user.target

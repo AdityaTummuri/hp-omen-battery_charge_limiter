@@ -1,0 +1,25 @@
+# Build outputs
+windows/*.exe
+windows/*.pdb
+windows/*.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Kernel module build artifacts
+*.ko
+*.o
+*.mod
+*.mod.c
+*.order
+*.symvers
+.*.cmd
+Module.symvers
+modules.order
+.tmp_versions/
+
+# Runtime state & logs
+*.log
+config.ini
+battery_hold_unsupported
